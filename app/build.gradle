@@ -8,7 +8,7 @@ android {
     defaultConfig {
         applicationId "com.cointhink.price"
         versionCode 49
-        versionName "1.02"
+        versionName "0.102"
         minSdkVersion 26
         //noinspection OldTargetApi,EditedTargetSdkVersion
         targetSdkVersion 36
