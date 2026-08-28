@@ -26,7 +26,7 @@ import com.android.billingclient.api.UnfetchedProduct;
 import com.cointhink.price.pricedata.CoinCapIo;
 import com.cointhink.price.pricedata.CoinMarketCap;
 import com.cointhink.price.pricedata.Provider;
-import com.cointhink.price.ui.CoinDetail;
+import com.cointhink.price.ui.CoinDetailFragment;
 import com.cointhink.price.ui.CoinFavoritesFragment;
 import com.cointhink.price.ui.CoinListFragment;
 import com.cointhink.price.ui.CoinMasterListFragment;
@@ -48,10 +48,11 @@ public class MainActivity extends AppCompatActivity implements CacheCallbacks, F
     private List<Coin> coins;
     private Prefs prefs;
     private List<Provider> providers;
-    private CoinDetail detailFragment;
+    private CoinDetailFragment detailFragment;
     private ViewPager pager;
 
     private BillingClient billingClient;
+    private CoinDetailFragment coinDetailFragment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -71,7 +72,8 @@ public class MainActivity extends AppCompatActivity implements CacheCallbacks, F
 
         CoinMasterListFragment masterFrag = new CoinMasterListFragment();
         CoinFavoritesFragment favoritesFrag = new CoinFavoritesFragment();
-        setupFragments(masterFrag, favoritesFrag, new PrefsFragment());
+        coinDetailFragment = new CoinDetailFragment();
+        setupFragments(masterFrag, favoritesFrag, new PrefsFragment(), coinDetailFragment);
 
         prefs.versionToast();
     }
@@ -241,11 +243,15 @@ public class MainActivity extends AppCompatActivity implements CacheCallbacks, F
     public void onCoinDetail(Coin coin) {
         Log.d(Constants.APP_TAG, "onCoinDetail " + coin);
 
-        Intent intent = new Intent(this, DetailActivity.class);
-        intent.putExtra("COIN_JSON", coin.toJson());
-        startActivity(intent);
+        // launch activity (old)
+        //Intent intent = new Intent(this, DetailActivity.class);
+        //intent.putExtra("COIN_JSON", coin.toJson());
+        //startActivity(intent);
 
-        // pager.setCurrentItem(3, false);
+        // flip to page
+
+        coinDetailFragment.coin = coin;
+        pager.setCurrentItem(3, false);
     }
 
     public void switchFragment(Fragment frag) {
