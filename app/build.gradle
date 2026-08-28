@@ -1,18 +1,19 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdk 35
     namespace "com.cointhink.price"
+    //noinspection GradleDependency
+    compileSdk 36
 
     defaultConfig {
-        applicationId "com.cointhink.cmc"
-        versionCode 48
-        versionName "0.98"
+        applicationId "com.cointhink.price"
+        versionCode 49
+        versionName "1.02"
         minSdkVersion 26
-        targetSdkVersion 35
+        //noinspection OldTargetApi,EditedTargetSdkVersion
+        targetSdkVersion 36
     }
     dependencies {
-        //implementation "androidx.appcompat:appcompat:1.1.0"
         implementation "androidx.viewpager:viewpager:1.0.0"
         implementation "androidx.preference:preference:1.1.0"
         implementation 'com.android.billingclient:billing:9.1.0'
